@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Winter Break Daily Plan</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;padding:22px;max-width:850px;margin-inline:auto}
+header{background:#172554;color:white;padding:24px;border-radius:18px}
+h1{margin:0 0 6px;font-size:1.65rem}header p{margin:0;color:#dbeafe}
+.progress-wrap{height:10px;background:#dce3ee;border-radius:20px;overflow:hidden;margin:14px 0 6px}
+#bar{height:100%;width:0;background:#22a06b;transition:width .2s}
+.summary{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:#e0e7ff}
+h2{font-size:1.1rem;margin:24px 0 10px}
+.card{background:white;border:1px solid #e1e7ef;border-radius:14px;padding:15px;margin:9px 0}
+.task{display:flex;align-items:center;gap:12px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#16845b;flex-shrink:0}
+.task-main{flex:1}.task-name{font-weight:650}.duration{font-size:.9rem;color:#526176;white-space:nowrap}
+small{display:block;color:#68758a;margin-top:3px}
+.schedule{display:grid;grid-template-columns:112px 1fr;gap:9px 12px}
+.time{font-weight:650;color:#43516a;font-size:.9rem}
+.activity{font-size:.95rem}
+.note{color:#526176;font-size:.9rem;line-height:1.5}
+button{border:1px solid #cbd5e1;background:white;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+@media(max-width:520px){body{padding:14px}.duration{font-size:.82rem}.schedule{grid-template-columns:94px 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Winter Break Daily Plan</h1>
+  <p>Make steady progress. Finish the priorities. Leave room to enjoy your break.</p>
+  <div class="progress-wrap"><div id="bar"></div></div>
+  <div class="summary"><span id="count">0 of 7 completed</span><span id="percent">0%</span></div>
+</header>
+
+<h2>Daily checklist & time targets</h2>
+<div id="tasks">
+  <div class="card"><label class="task"><input type="checkbox" data-task="csa"><span class="task-main"><span class="task-name">AP Computer Science A</span><small>Course lessons, exercises, and assessments</small></span><span class="duration">2–3 hours</span></label></div>
+  <div class="card"><label class="task"><input type="checkbox" data-task="scouts"><span class="task-main"><span class="task-name">Scouts</span><small>Work on one concrete requirement or advancement task</small></span><span class="duration">1 hour</span></label></div>
+  <div class="card"><label class="task"><input type="checkbox" data-task="amc"><span class="task-main"><span class="task-name">AMC 10</span><small>Review a concept, solve problems, and learn from mistakes</small></span><span class="duration">1–1.5 hours</span></label></div>
+  <div class="card"><label class="task"><input type="checkbox" data-task="khan"><span class="task-main"><span class="task-name">Khan Academy</span><small>Focused math practice; avoid duplicating AMC work</small></span><span class="duration">30–45 min</span></label></div>
+  <div class="card"><label class="task"><input type="checkbox" data-task="french"><span class="task-main"><span class="task-name">French</span><small>Listening, vocabulary, and sentence practice</small></span><span class="duration">20 min</span></label></div>
+  <div class="card"><label class="task"><input type="checkbox" data-task="piano"><span class="task-main"><span class="task-name">Piano</span><small>Technique and repertoire</small></span><span class="duration">20–30 min</span></label></div>
+  <div class="card"><label class="task"><input type="checkbox" data-task="exercise"><span class="task-main"><span class="task-name">Exercise</span><small>Basketball, tennis, strength, or another enjoyable activity</small></span><span class="duration">30–45 min</span></label></div>
+</div>
+
+<h2>Suggested daily timetable</h2>
+<div class="card schedule">
+  <div class="time">8:00–8:30</div><div class="activity">Wake up, breakfast, get ready</div>
+  <div class="time">8:30–10:30</div><div class="activity">AP Computer Science A</div>
+  <div class="time">10:30–10:45</div><div class="activity">Break</div>
+  <div class="time">10:45–11:45</div><div class="activity">AMC 10</div>
+  <div class="time">11:45–12:30</div><div class="activity">Khan Academy</div>
+  <div class="time">12:30–1:30</div><div class="activity">Lunch and free time</div>
+  <div class="time">1:30–2:30</div><div class="activity">Scouts</div>
+  <div class="time">2:30–3:00</div><div class="activity">French</div>
+  <div class="time">3:00–3:30</div><div class="activity">Piano</div>
+  <div class="time">3:30–4:15</div><div class="activity">Exercise</div>
+  <div class="time">4:15 onward</div><div class="activity">Free time, hobbies, family, and relaxation</div>
+</div>
+
+<div class="card note"><strong>Keep it realistic:</strong> The time targets are guides, not quotas. AP CSA gets the extra time it needs to finish the course. If a day gets busy, prioritize AP CSA, Scouts, and AMC 10; shorter maintenance sessions are fine for the other activities. Take breaks and keep your usual sleep routine.</div>
+<footer>
+  <span class="note">Your checkmarks save in this browser on this device.</span>
+  <button id="reset" type="button">Reset today's checklist</button>
+</footer>
+<script>
+const boxes=[...document.querySelectorAll('input[data-task]')];
+const today=new Date().toLocaleDateString();
+const key='winter-break-plan-v1-'+today;
+try{
+  const saved=JSON.parse(localStorage.getItem(key)||'{}');
+  boxes.forEach(b=>b.checked=!!saved[b.dataset.task]);
+}catch(e){}
+function update(){
+  const done=boxes.filter(b=>b.checked).length, pct=Math.round(done/boxes.length*100);
+  document.getElementById('count').textContent=`${done} of ${boxes.length} completed`;
+  document.getElementById('percent').textContent=pct+'%';
+  document.getElementById('bar').style.width=pct+'%';
+  const state={}; boxes.forEach(b=>state[b.dataset.task]=b.checked);
+  try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}
+}
+boxes.forEach(b=>b.addEventListener('change',update));
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update();});
+update();
+</script>
+</body>
+</html>
